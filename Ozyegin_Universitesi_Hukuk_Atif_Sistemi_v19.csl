@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="note" default-locale="tr-TR" demote-non-dropping-particle="never">
+ <info>
+  <title>Özyeğin Üniversitesi Hukuk Atıf Sistemi</title>
+  <title-short>ÖzÜ Hukuk Atıf Sistemi</title-short>
+  <id>http://www.zotero.org/styles/ozu-hukuk-ozellestirilmis-dipnot</id>
+  <link href="http://www.zotero.org/styles/ozu-hukuk-ozellestirilmis-dipnot" rel="self"/>
+  <category citation-format="note"/>
+  <category field="law"/>
+  <summary>ÖzÜ hukuk tez şablonuna göre özelleştirilmiş dipnot ve kaynakça. Eser kısaltmaları Zotero Kısa Başlık alanından alınır.</summary>
+  <updated>2026-12-03T00:00:00+00:00</updated>
+ </info>
+ <locale xml:lang="tr-TR">
+  <terms><term name="page" form="short">s.</term><term name="paragraph" form="short">prg.</term><term name="chapter" form="short">böl.</term><term name="section" form="short">kıs.</term><term name="article" form="short">md.</term><term name="volume" form="short">C.</term><term name="issue" form="short">S.</term><term name="book" form="short">Kitap</term><term name="part" form="short">kıs.</term><term name="line" form="short">sat.</term><term name="verse" form="short">dize</term><term name="folio" form="short">vrk.</term><term name="column" form="short">süt.</term><term name="figure" form="short">şek.</term><term name="table" form="short">tablo</term><term name="note" form="short">dn.</term><term name="appendix" form="short">ek</term><term name="act" form="short">perde</term><term name="scene" form="short">sahne</term><term name="sub-verbo" form="short">bkz.</term></terms>
+ </locale>
+ <macro name="author">
+  <names variable="author" delimiter="/">
+   <name name-as-sort-order="all" sort-separator=", " delimiter="/" initialize="false">
+    <name-part name="family" text-case="uppercase"/>
+   </name>
+   <substitute><names variable="editor"/><text variable="publisher"/></substitute>
+  </names>
+ </macro>
+ <macro name="author-short">
+  <names variable="author" delimiter="/">
+   <name form="short" delimiter="/" initialize="false" name-as-sort-order="all" sort-separator=", "><name-part name="family" text-case="uppercase"/></name>
+   <substitute><names variable="editor"/><text variable="publisher"/></substitute>
+  </names>
+ </macro>
+ <macro name="editor">
+  <names variable="editor" prefix="Ed.: ">
+   <name initialize="false" delimiter=", ">
+    <name-part name="family" text-case="uppercase"/>
+   </name>
+  </names>
+ </macro>
+ <macro name="chapter-translator">
+  <names variable="translator" prefix="Çev. ">
+   <name initialize="false" delimiter=", "/>
+  </names>
+ </macro>
+ <macro name="chapter-contributors">
+  <group delimiter=", " prefix="(" suffix=")">
+   <text macro="editor"/>
+   <text macro="chapter-translator"/>
+  </group>
+ </macro>
+ <macro name="title">
+  <choose>
+   <if type="article-journal article-newspaper article-magazine chapter entry-encyclopedia entry-dictionary paper-conference thesis" match="any"><text variable="title" quotes="true"/></if>
+   <else><text variable="title"/></else>
+  </choose>
+ </macro>
+ <macro name="short-title">
+  <choose>
+   <if type="article-journal article-newspaper article-magazine chapter entry-encyclopedia entry-dictionary thesis paper-conference" match="any"><text variable="title" form="short" quotes="true"/></if>
+   <else><text variable="title" form="short"/></else>
+  </choose>
+ </macro>
+ <macro name="book-volume"><choose><if type="book chapter entry-encyclopedia entry-dictionary paper-conference" match="any"><number variable="volume" form="numeric" prefix="C. "/></if></choose></macro>
+ <macro name="edition">
+  <choose><if variable="edition"><group delimiter=" "><number variable="edition" form="numeric" suffix="."/><text value="Baskı"/></group></if></choose>
+ </macro>
+ <macro name="issued"><choose><if variable="issued"><date variable="issued"><date-part name="year"/></date></if><else><text value="t.y."/></else></choose></macro>
+ <macro name="date-full"><date variable="issued" delimiter="."><date-part name="day" form="numeric-leading-zeros"/><date-part name="month" form="numeric-leading-zeros"/><date-part name="year"/></date></macro>
+ <macro name="accessed"><date variable="accessed" delimiter="."><date-part name="day" form="numeric-leading-zeros"/><date-part name="month" form="numeric-leading-zeros"/><date-part name="year"/></date></macro>
+ <macro name="access"><choose><if variable="URL"><group delimiter=" "><text variable="URL" text-decoration="underline"/><group prefix="(" suffix=")" delimiter=" "><text value="e.t."/><text macro="accessed"/></group></group></if></choose></macro>
+ <macro name="pages"><choose><if variable="locator"><group delimiter=" "><choose><if locator="book"><text value="Kitap"/></if><else-if locator="chapter"><text value="böl."/></else-if><else-if locator="column"><text value="süt."/></else-if><else-if locator="figure"><text value="şek."/></else-if><else-if locator="folio"><text value="vrk."/></else-if><else-if locator="issue"><text value="S."/></else-if><else-if locator="line"><text value="sat."/></else-if><else-if locator="note"><text value="dn."/></else-if><else-if locator="page"><text value="s."/></else-if><else-if locator="paragraph"><text value="prg."/></else-if><else-if locator="part"><text value="kıs."/></else-if><else-if locator="section"><text value="kıs."/></else-if><else-if locator="sub-verbo"><text value="bkz."/></else-if><else-if locator="verse"><text value="dize"/></else-if><else-if locator="volume"><text value="C."/></else-if><else><label variable="locator" form="short"/></else></choose><text variable="locator"/></group></if></choose></macro>
+ <macro name="journal-details"><group delimiter=""><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group></macro>
+ <macro name="thesis-kind"><choose><if variable="genre"><text variable="genre"/></if></choose></macro>
+ <macro name="translator"><names variable="translator" prefix=" (Çev. " suffix=")" delimiter=", "><name initialize="false" delimiter=", "/></names></macro>
+ <macro name="publisher-place"><choose><if variable="publisher-place"><text variable="publisher-place"/></if><else><text value="y.y."/></else></choose></macro><macro name="issued-optional"><date variable="issued"><date-part name="year"/></date></macro><macro name="full-citation">
+  <choose>
+   <if type="article-journal article-newspaper article-magazine" match="any">
+    <group delimiter=", "><text macro="title"/><text variable="container-title"/><text macro="journal-details"/><choose><if type="article-newspaper"><choose><if variable="issued"><text macro="date-full"/></if><else><text value="t.y."/></else></choose></if><else><text macro="issued"/></else></choose></group>
+   </if>
+   <else-if type="chapter entry-encyclopedia entry-dictionary paper-conference" match="any">
+    <group delimiter=", "><text macro="title"/><group delimiter=" "><text variable="container-title"/><text macro="chapter-contributors"/></group><text macro="book-volume"/><text macro="edition"/><text variable="publisher"/><group delimiter=" "><text macro="publisher-place"/><text macro="issued"/></group></group>
+   </else-if>
+   <else-if type="thesis">
+    <group delimiter=", "><text macro="title"/><text macro="thesis-kind"/><text variable="publisher"/><group delimiter=" "><text macro="publisher-place"/><text macro="issued"/></group></group>
+   </else-if>
+   <else-if type="book">
+    <group delimiter=", "><group delimiter=""><text macro="title"/><text macro="translator"/></group><text macro="book-volume"/><text macro="edition"/><text variable="publisher"/><group delimiter=" "><text macro="publisher-place"/><text macro="issued"/></group></group>
+   </else-if>
+   <else-if type="legal_case">
+    <group delimiter=", "><text variable="authority"/><text variable="title"/><text variable="number"/><text macro="date-full" prefix="K.T. "/><text variable="container-title"/><choose><if variable="URL"><group delimiter=" "><text variable="URL" text-decoration="underline"/><choose><if variable="accessed"><text macro="accessed" prefix="(e.t. " suffix=")"/></if></choose></group></if></choose></group>
+   </else-if>
+   <else-if type="legislation">
+    <group delimiter=", "><text value="RG."/><text macro="date-full" prefix="T. "/><text variable="number" prefix="S. "/></group>
+   </else-if>
+   <else-if type="webpage post post-weblog" match="any">
+    <group delimiter=", "><text variable="container-title"/><text macro="issued-optional"/><text macro="access"/></group>
+   </else-if>
+   <else>
+    <group delimiter=", "><text macro="title"/><text variable="container-title"/><text macro="edition"/><text variable="publisher"/><group delimiter=" "><text macro="publisher-place"/><text macro="issued"/></group><text macro="access"/></group>
+   </else>
+  </choose>
+ </macro>
+ <macro name="bibliography-pages">
+  <choose><if type="article-journal article-newspaper article-magazine chapter entry-encyclopedia entry-dictionary paper-conference" match="any"><group delimiter=" "><text value="s."/><text variable="page"/></group></if></choose>
+ </macro>
+ <macro name="bibliography-short-title"><choose><if variable="title-short"><text variable="title-short" quotes="true" prefix="(" suffix=")"/></if></choose></macro>
+ <citation et-al-min="999" et-al-use-first="999" disambiguate-add-givenname="true" givenname-disambiguation-rule="all-names">
+  <layout delimiter="; " suffix=".">
+   <choose>
+    <if type="webpage"><text macro="access"/></if>
+    <else-if type="legal_case"><group delimiter=", "><text macro="full-citation"/><text macro="pages"/></group></else-if>
+    <else-if type="legislation"><text macro="full-citation"/></else-if>
+    <else-if position="first">
+     <group delimiter=", "><group delimiter=": "><text macro="author"/><text macro="full-citation"/></group><text macro="pages"/></group>
+    </else-if>
+    <else>
+     <group delimiter=", "><text macro="author-short"/><choose><if disambiguate="true"><text macro="short-title"/></if></choose><text macro="book-volume"/><text macro="pages"/></group>
+    </else>
+   </choose>
+  </layout>
+ </citation>
+ <bibliography hanging-indent="false" entry-spacing="0" line-spacing="1" et-al-min="999" et-al-use-first="999">
+  <sort><key macro="author"/><key variable="title"/></sort>
+  <layout suffix=".">
+   <choose><if type="legal_case legislation webpage post post-weblog bill hearing personal_communication" match="any"><text value=""/></if><else><group delimiter=", "><group delimiter=": "><text macro="author"/><text macro="full-citation"/></group><text macro="bibliography-pages"/><text macro="bibliography-short-title"/></group>
+  </else></choose></layout>
+ </bibliography>
+</style>
